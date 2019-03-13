@@ -4,7 +4,7 @@
 # WhatsTheHit API
 
 Questa wiki descrive tutto quello che si può fare con l'API di **WhatsTheHit**.
-Per informazioni sull'installazione e i vari comandi disponibili consultare la home della repository.
+Per informazioni sull'installazione e i vari comandi disponibili fare riferimento alla home della repository.
 
 * Per cominciare, visitate la sezione [[API|API]].
-* Se cercate esempi pratici sono disponibili nella sezione [[Esempi|Esempi]].
+* Se cercate esempi pratici consultare la sezione [[Esempi|Esempi]].
