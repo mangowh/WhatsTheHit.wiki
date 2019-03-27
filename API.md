@@ -65,3 +65,46 @@ Nel campo è possibile inserire:
   ```
   Questa query verrà eseguita sul join della tabella artista e canzone sulla base dei loro indici e la tabella di associazione molti a molti.
   Non è purtroppo possibile fare join utilizzando la tabella `artisti_italia` perchè è strutturata in maniera diversa dalle altre, pertanto interrogarla solo singolarmente.
+
+#### Select
+Il campo select viene formattato similmente sulla base delle colonne che si vogliono selezionare dalla query.
+
+E' possibile, similmente al from, inserire:
+* Il nome della singola colonna che si vuole selezionare:
+  ```javascript
+  {
+    "from": "artista",
+    "select": "nome"
+  }
+  ```
+
+* Le colonne che vogliamo selezionare sottoforma di array di stringhe di nomi delle colonne:
+  ```javascript
+  {
+    "from" : "canzone",
+    "select": "titolo", "anno", "punteggio"]
+  }
+  ```
+  Nel caso di join il meccanismo è identico:
+    ```javascript
+  {
+    "from" : ["artista","canzone"],
+    "select": ["nome", "titolo", "anno", "punteggio"]
+  }
+  ```
+  Basta solo ricordarsi di risolvere eventuali ambiguità delle colonne:
+  ```javascript
+  {
+    "from" : ["artista","canzone","album"],
+    "select": ["nome", "album.titolo", "album.anno", "album.punteggio"]
+  }
+  ```
+* La stringa `count` che risulta il numero di righe risultanti
+    ```javascript
+  {
+    "from" : "canzone",
+    "select": "count"
+  }
+  ```
+
+Il campo select non è obbligatorio da inserire all'interno del corpo della richiesta. Nel caso in cui non venga inserito la query viene formata come se si fosse inserito `"select": "*"`, ovvero come se si volessero avere tutte le righe della tabella.
