@@ -30,4 +30,38 @@ Nel body della richiesta HTTP occorre inserire un oggetto JSON formattato similm
   "where": "condizione"
 }
 ```
+
+Le tabelle dei record internazionali disponibili hanno nome:
+* **`artista`**
+* **`album`**
+* **`canzone`**
+
+E' inoltre disponibile la tabella **`artisti_italia`** per le classifiche nazionali italiane.
+
 ### Select
+#### From
+Per formattare una query di tipo select al server occorre obbligatoriamente impostare il campo **from**.
+
+Nel campo è possibile inserire:
+* Il nome della singola tabella che si vuole interrogare, nel caso in cui non si necessitino join:
+  ```javascript
+  {
+    "from": "artista"
+  }
+  ```
+  In questo caso la query risulta l'intera tabella artista perchè, come vedremo in seguito, nel caso in cui non venga indicato il select si considera come simbolo wildcard.
+  
+  E' possibile anche interrogare in questo modo la tabella `artisti_italia`:
+  ```javascript
+  {
+    "from": "artisti_italia"
+  }
+  ```
+* Le tabelle che vogliamo interrogare tramite join sottoforma di array di stringhe di nomi delle tabelle:
+  ```javascript
+  {
+    "from": ["artista","canzone"]
+  }
+  ```
+  Questa query verrà eseguita sul join della tabella artista e canzone sulla base dei loro indici e la tabella di associazione molti a molti.
+  Non è purtroppo possibile fare join utilizzando la tabella `artisti_italia` perchè è strutturata in maniera diversa dalle altre, pertanto interrogarla solo singolarmente.
