@@ -86,7 +86,7 @@ E' possibile, similmente al from, inserire:
   }
   ```
   Nel caso di join il meccanismo è identico:
-    ```javascript
+  ```javascript
   {
     "from" : ["artista","canzone"],
     "select": ["nome", "titolo", "anno", "punteggio"]
@@ -100,7 +100,7 @@ E' possibile, similmente al from, inserire:
   }
   ```
 * La stringa `count` che risulta il numero di righe risultanti
-    ```javascript
+  ```javascript
   {
     "from" : "canzone",
     "select": "count"
