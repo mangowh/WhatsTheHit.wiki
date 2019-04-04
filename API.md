@@ -31,12 +31,26 @@ Nel body della richiesta HTTP occorre inserire un oggetto JSON formattato similm
 }
 ```
 
-Le tabelle dei record internazionali disponibili hanno nome:
+Le tabelle dei record internazionali disponibili hanno questa struttura:
 * **`artista`**
+  * `nome` _stringa_
 * **`album`**
+  * `titolo`_stringa_
+  * `anno`_intero_ [1945 - 2016]
+  * `punteggio`_float_ [0 - 36.7]
 * **`canzone`**
+  * `titolo`_stringa_
+  * `anno`_intero_ [1900 - 2016]
+  * `punteggio`_float_ [0 - 36.7]
 
-E' inoltre disponibile la tabella **`artisti_italia`** per le classifiche nazionali italiane.
+E' inoltre disponibile la tabella **`artisti_italia`** per le classifiche nazionali italiane, che è così formattata:
+* **`artisti_italia`**
+  * `posizione` _intero_ [0 - 100]
+  * `titolo` _stringa_
+  * `artista` _stringa_
+  * `anno`_intero_ [1947 - 2016]
+
+[`Torna in cima alla pagina`](#Introduzione)
 
 ### Select
 #### From
@@ -66,8 +80,10 @@ Nel campo è possibile inserire:
   Questa query verrà eseguita sul join della tabella artista e canzone sulla base dei loro indici e la tabella di associazione molti a molti.
   Non è purtroppo possibile fare join utilizzando la tabella `artisti_italia` perchè è strutturata in maniera diversa dalle altre, pertanto interrogarla solo singolarmente.
 
+[`Torna in cima alla pagina`](#Introduzione)
+
 #### Select
-Il campo select viene formattato similmente sulla base delle colonne che si vogliono selezionare dalla query.
+Il campo **select** serve a selezionare le colonne che si vogliono selezionare dalla query.
 
 E' possibile, similmente al from, inserire:
 * Il nome della singola colonna che si vuole selezionare:
@@ -108,3 +124,55 @@ E' possibile, similmente al from, inserire:
   ```
 
 Il campo select non è obbligatorio da inserire all'interno del corpo della richiesta. Nel caso in cui non venga inserito la query viene formata come se si fosse inserito `"select": "*"`, ovvero come se si volessero avere tutte le righe della tabella.
+
+[`Torna in cima alla pagina`](#Introduzione)
+
+#### Where
+Il campo **where** definisce le condizioni attraverso cui filtrare i risultati della query.
+
+Il campo deve contenere un oggetto json che indica il singolo o le più righe con associato il valore che si cerca. Entrambi devono essere sottoforma di stringa tra virgolette.
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  }
+}
+```
+
+Si possono cercare valori numerici minori/maggiori anteponendo rispettivamente il segno "<"/">" nella stringa del valore
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "<1980"
+  }
+}
+```
+
+Per cercare valori intermedi occorre invece inserire al posto del valore un array contenente il valore minimo e massimo inclusi:
+```javascript
+{
+  "from": "canzone",
+  "select": "count",
+  "where": {
+    "anno": ["1980", "1992"]
+  }
+}
+```
+
+Nel caso di più condizioni, si cercano non le combinazioni ma solo i valori che rispettano entrambe le regole (in sostanza, un AND logico).
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980",
+    "punteggio": "<1"
+  }
+}
+```
+
+[`Torna in cima alla pagina`](#Introduzione)
