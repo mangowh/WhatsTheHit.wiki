@@ -175,4 +175,56 @@ Nel caso di più condizioni, si cercano non le combinazioni ma solo i valori che
 }
 ```
 
+#### Order By
+Il campo **orderby** definisce secondo quale attributo bisogna ordinare la tabella risultato.
+
+Il campo deve contenere una stringa il cui valore corrisponde con il nome della colonna che si vuole ordinare
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  },
+  "orderby": "punteggio"
+}
+```
+
+E' possibile inserire anche un array, così da dare in caso di uguaglianza del primo valore, un secondo con cui ordinare.
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  },
+  "orderby": ["punteggio", "titolo"]
+}
+```
+
+Per avere invece un ordine casuale è possibile inserire la stringa `rand`.
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  },
+  "orderby": "rand"
+}
+```
+
+Nel caso invece avessimo bisogno di una stringa decrescente occorrerà inserire un altro attributo `desc` con valore `true`:
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  },
+  "orderby": ["punteggio", "titolo"],
+  "desc": true
+}
+```
+
 [`Torna in cima alla pagina`](#Introduzione)
