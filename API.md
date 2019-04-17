@@ -175,6 +175,8 @@ Nel caso di più condizioni, si cercano non le combinazioni ma solo i valori che
 }
 ```
 
+[`Torna in cima alla pagina`](#Introduzione)
+
 #### Order By
 Il campo **orderby** definisce secondo quale attributo bisogna ordinare la tabella risultato.
 
