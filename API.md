@@ -7,6 +7,11 @@ Una volta inizializzato il server, sarà possibile indirizzare le richieste al r
 A questo indirizzo sono disponibili diversi route per diverse richieste:
 1. **Richieste al database**
    * [`/select`](#Select) per richieste di dati al database
+     * [`from`](#From)
+     * [`select`](#select-1)
+     * [`where`](#Where)
+     * [`orderby`](#order-by)
+     * [`limit`](#Limit)
 2. **Richieste al database protette**
    * [`/insert`](#Insert) per inserire dati nel database
    * [`/delete`](#Delete) per rimuovere dati dal database
