@@ -230,3 +230,35 @@ Nel caso invece avessimo bisogno di una stringa decrescente occorrerà inserire 
 ```
 
 [`Torna in cima alla pagina`](#Introduzione)
+
+#### Limit
+Il campo **limit** indica la quantità di risultati da ricevere nella query.
+
+Il campo può contenere un singolo valore, che sta a indicare il numero di risultati a partire dalla prima riga
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  },
+  "orderby": "punteggio",
+  "limit": 10
+}
+```
+
+In alternativa, se si cerca di ottenere un range, è possibile inserire un array di due valori che indicano i valori del range.
+
+```javascript
+{
+  "from": "canzone",
+  "select": "titolo",
+  "where": {
+    "anno": "1980"
+  },
+  "orderby": "punteggio",
+  "limit": [10, 20]
+}
+```
+
+[`Torna in cima alla pagina`](#Introduzione)
